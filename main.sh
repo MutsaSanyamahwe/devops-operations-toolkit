@@ -23,6 +23,7 @@ read -p "Enter your choice: " choice
 case "$choice" in
     1)
         echo "System Information module selected."
+        ./scripts/system_info.sh
         ;;
     2)
         echo "File Management module selected."

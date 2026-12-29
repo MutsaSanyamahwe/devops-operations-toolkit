@@ -1,0 +1,23 @@
+
+# Logs
+logs/*.log
+
+# Temporary files
+*.tmp
+*.swp
+*~
+
+# Backup archives
+backups/*.tar
+backups/*.tar.gz
+backups/*.tgz
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+

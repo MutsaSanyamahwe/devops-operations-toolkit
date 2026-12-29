@@ -31,6 +31,7 @@ case "$choice" in
         ;;
     3)
         echo "Backup Management module selected."
+        ./scripts/backup.sh
         ;;
     4)
         echo "Deployment module selected."

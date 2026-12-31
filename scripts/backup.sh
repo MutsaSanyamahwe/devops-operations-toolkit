@@ -5,9 +5,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 BACKUP_DIR="$PROJECT_DIR/backups"
 
-echo "Script directory: $SCRIPT_DIR"
-echo "Project directory: $PROJECT_DIR"
-echo "Backup directory: $BACKUP_DIR"
 
 mkdir -p "$BACKUP_DIR"
 
@@ -39,7 +36,7 @@ do
 
              SOURCE_DIR="$PROJECT_DIR/$TARGET_DIR"
              if [ -z "$TARGET_DIR" ]; then
-                 echo "Cannot create a backup of an empty directory"
+                 echo "You did not enter a directory. Please enter the name of the directory you want to backup."
              elif [ ! -d "$SOURCE_DIR" ]; then
                  echo "Directory does not exist."
              else
@@ -54,10 +51,30 @@ do
              fi
              ;;
         2)
-             echo "List Backups selected."
+             echo "Here is a list of your backup files: ."
+
+             ls backups/
              ;;
         3)
              echo "Verify Backup selected."
+             read -p "Enter backup filename: " BACKUP_NAME
+
+             BACKUP_FILE="$BACKUP_DIR/$BACKUP_NAME"
+
+             if [ -z "$BACKUP_NAME" ]; then
+                 echo "Backup filename cannot be empty."
+             elif [ ! -f "$BACKUP_FILE" ]; then
+                 echo "Backup file does not exist."
+             else
+                 if tar -tzf "$BACKUP_FILE" > /dev/null; then
+                     echo "Backup verification successful!"
+                 else
+                     echo "Backup verification failed!"
+                 fi
+             fi
+
+
+
              ;;
         4)
              echo "Returning to main menu..."

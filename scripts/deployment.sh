@@ -67,6 +67,41 @@ case "$choice" in
     ;;
 3)
     echo "Check deployment status selected."
+
+    echo "==============================================="
+    echo "             DEPLOYMENT STATUS                 "
+    echo "==============================================="
+
+    if [ ! -d "$STAGING_DIR" ]; then
+        echo "STAGING: "
+        echo "Status: No deployment"
+        echo "Reason: Directory does not exist."
+    elif [ -n "$(ls -A "$STAGING_DIR")" ]; then
+        echo "STAGING: "
+        echo "Status: Deployed"
+        echo "Location: deployment/staging/"
+        echo "Files: Present"
+    else
+        echo "STAGING: "
+        echo "Status: No deployment"
+        echo "Reason: Directory is empty"
+
+     fi
+
+    if [ ! -d "$PRODUCTION_DIR" ]; then
+        echo "PRODUCTION: "
+        echo "Status: No deployment"
+        echo "Reason: Directory does not exist.."
+    elif [ -n "$(ls -A "$PRODUCTION_DIR")" ]; then
+        echo "PRODUCTION: "
+        echo "Status: Deployed"
+        echo "Location: deployment/production/"
+        echo "Files: Present"
+    else
+        echo "PRODUCTION: "
+        echo "Status: Not configured"
+        echo "Reason: Directory is empty"
+    fi
     ;;
 4)
     echo "View deployment logs selected."

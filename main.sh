@@ -35,6 +35,7 @@ case "$choice" in
         ;;
     4)
         echo "Deployment module selected."
+        ./scripts/deployment.sh
         ;;
     5)
         echo "System Monitoring module selected."

@@ -9,6 +9,8 @@ DEPLOYMENT_DIR="$PROJECT_DIR/deployment"
 STAGING_DIR="$DEPLOYMENT_DIR/staging"
 PRODUCTION_DIR="$DEPLOYMENT_DIR/production"
 
+LOG_FILE="$PROJECT_DIR/logs/toolkit.log"
+
 choice=0
 
 while [ "$choice" -ne 5 ]
@@ -41,6 +43,7 @@ case "$choice" in
 
          if cp -r "$APPLICATION_DIR/." "$STAGING_DIR/"; then
             echo "Deployed your application to staging successfully!"
+            echo "$(date '+%Y-%m-%d %H:%M:%S') - Application deployed to staging successfully." >> "$LOG_FILE"
          else
             echo "Failed to deploy!"
          fi
@@ -58,8 +61,9 @@ case "$choice" in
     else
         mkdir -p "$PRODUCTION_DIR"
 
-        if cp -r "$STAGING_DIR/." "$PRODUCTION_DIR"; then
+        if cp -r "$STAGING_DIR/." "$PRODUCTION_DIR/"; then
              echo "Application deployed from staging to production successfully."
+             echo "$(date '+%Y-%m-%d %H:%M:%S') - Application deployed to production successfully." >> "$LOG_FILE"
         else
              echo "Failed to deploy to production"
         fi
@@ -105,6 +109,18 @@ case "$choice" in
     ;;
 4)
     echo "View deployment logs selected."
+
+
+    if [ ! -f "$PROJECT_DIR/logs/toolkit.log" ]; then
+        echo "The file does not exist."
+    elif [ ! -s "$PROJECT_DIR/logs/toolkit.log" ]; then
+        echo "There are no logs to display."
+    else
+        echo ""
+        echo ""
+        echo "Deployment logs: "
+        cat "$PROJECT_DIR/logs/toolkit.log"
+    fi
     ;;
 5)
     echo "Returning to main menu..."

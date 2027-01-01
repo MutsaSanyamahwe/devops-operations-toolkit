@@ -16,6 +16,7 @@ The project explores practical Linux administration, shell scripting, automation
 - Retrieve system and environment information.
 - Display the current user and hostname.
 - Inspect operating system and kernel details.
+- Display memory usage and availability.
 
 ### 2. File Management
 - Create files and directories.
@@ -38,10 +39,11 @@ The project explores practical Linux administration, shell scripting, automation
 - View deployment logs.
 
 ### 5. System Monitoring
-- Inspect running processes.
-- Monitor system resource utilisation.
-- Retrieve system performance information.
-- Display relevant operational metrics.
+
+- View CPU system load averages.
+- Inspect memory and swap usage.
+- Display filesystem disk utilisation.
+- Inspect running processes and resource consumption.
 
 ## Project Structure
 
@@ -57,8 +59,13 @@ devops-operations-toolkit/
 ├── config/
 │   └── settings.conf
 ├── logs/
+│   └── toolkit.log
 ├── backups/
 ├── application/
+│   └── app.sh
+├── deployment/
+│   ├── staging/
+│   └── production/
 ├── .gitignore
 └── README.md
 ```
@@ -73,6 +80,14 @@ devops-operations-toolkit/
 | GitHub | Source code hosting |
 
 ## Getting Started
+
+## How It Works
+
+The toolkit uses a modular architecture, with `main.sh` serving as the main entry point. When launched, it displays an interactive menu that allows users to select different system administration tasks.
+
+Each menu option executes a dedicated Bash script responsible for a specific area of functionality, such as system information, file management, backups, deployment or system monitoring.
+
+This separation keeps the toolkit organised, makes individual modules easier to maintain and allows functionality to be extended without placing all operations in a single script.
 
 ### Prerequisites
 - Linux environment or WSL2 with Ubuntu.
@@ -107,15 +122,19 @@ Launch the toolkit:
 
 ## Engineering Concepts
 
+## Engineering Concepts
+
 This project demonstrates practical application of:
 
 - Linux filesystem management and permissions.
-- Bash scripting, functions, loops and conditional logic.
-- Process execution and command substitution.
-- Exit statuses and error handling.
-- Shell-based automation.
+- Bash scripting, loops and conditional logic.
+- Input validation and error handling.
+- Command substitution and environment-independent paths.
+- Process inspection and system resource reporting.
+- File archiving, compression and archive integrity verification.
+- Timestamped backups and deployment logs.
 - Modular script organisation.
-- Git branching, commits and remote repository management.
+- Git commits and remote repository management.
 
 ## Project Goals
 

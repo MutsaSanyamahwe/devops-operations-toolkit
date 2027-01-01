@@ -10,6 +10,7 @@ STAGING_DIR="$DEPLOYMENT_DIR/staging"
 PRODUCTION_DIR="$DEPLOYMENT_DIR/production"
 
 LOG_FILE="$PROJECT_DIR/logs/toolkit.log"
+mkdir -p "$PROJECT_DIR/logs"
 
 choice=0
 

@@ -30,9 +30,12 @@ The project explores practical Linux administration, shell scripting, automation
 - Verify backup archive integrity.
 
 ### 4. Deployment Automation
-- Automate basic application deployment operations.
-- Manage application files and deployment directories.
-- Execute deployment steps through Bash scripts.
+
+- Deploy application files to a staging environment.
+- Promote tested staging files to production.
+- Check staging and production deployment status.
+- Record successful deployment events with timestamps.
+- View deployment logs.
 
 ### 5. System Monitoring
 - Inspect running processes.

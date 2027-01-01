@@ -126,5 +126,8 @@ case "$choice" in
     echo "Returning to main menu..."
     break
     ;;
+*)
+    echo "Invalid selection"
+    ;;
 esac
 done

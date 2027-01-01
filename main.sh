@@ -39,6 +39,7 @@ case "$choice" in
         ;;
     5)
         echo "System Monitoring module selected."
+        ./scripts/monitoring.sh
         ;;
     6)
         echo "Exiting DevOps Toolkit."
